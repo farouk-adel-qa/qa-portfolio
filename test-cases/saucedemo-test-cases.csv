@@ -25,3 +25,4 @@ TC-23,Other demo accounts,Last Name accepts input,Product in the cart,"1) Checko
 TC-24,Other demo accounts,Remove button works on every account,Product in the cart,1) Click Remove on the listing card,Product removed; badge decremented; button back to Add to cart,Fail,error_user,BUG-04
 TC-25,Other demo accounts,Finish completes the order on every account,On the checkout overview,1) Click Finish,Confirmation page opens,Fail,error_user,BUG-05
 TC-26,Other demo accounts,Login speed is comparable across accounts,Logged out,1) Measure time from Login click until the product list renders,Comparable time on every account,Fail,performance_glitch_user,BUG-07; 5411 ms against 475 ms baseline
+TC-27,Login and session,Login with empty password,Login page open,1) Username: standard_user 2) Leave Password empty 3) Click Login,Login refused; error says the password is required; user stays on login page,Pass,standard_user,Message: Epic sadface: Password is required
