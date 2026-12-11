@@ -17,6 +17,7 @@ A Pass means the case was executed and behaved as expected on `standard_user` un
 | TC-04 | Login with a locked account | 1) Username: locked_out_user 2) Password: secret_sauce 3) Click Login | Login refused with a message that names the account as locked; no access to the listing | Pass | locked_out_user | Message shown: "Epic sadface: Sorry, this user has been locked out." |
 | TC-05 | Log out from the menu | 1) Log in 2) Open the menu 3) Click Logout | Session ends and the login page is shown again | Pass | standard_user | |
 | TC-06 | Direct URL to the listing after logout | 1) Log out 2) Open /inventory.html directly | Request redirected to the login page with an error; listing not shown | Pass | standard_user | Message shown: "Epic sadface: You can only access '/inventory.html' when you are logged in." |
+| TC-27 | Login with empty password | 1) Username: standard_user 2) Leave Password empty 3) Click Login | Login refused; inline error says the password is required; user stays on the login page | Pass | standard_user | Message shown: "Epic sadface: Password is required" |
 
 ## 2. Product listing and sorting
 
