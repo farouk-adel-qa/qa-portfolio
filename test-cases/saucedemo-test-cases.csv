@@ -1,0 +1,27 @@
+id,area,title,preconditions,steps,expected_result,status,account,notes
+TC-01,Login and session,Log in with valid credentials,No active session,1) Username: standard_user 2) Password: secret_sauce 3) Click Login,Product listing opens at /inventory.html with six products; cart badge empty,Pass,standard_user,
+TC-02,Login and session,Login with empty username,Login page open,1) Leave Username empty 2) Password: secret_sauce 3) Click Login,Login refused; error says the username is required; user stays on login page,Pass,standard_user,Message: Epic sadface: Username is required
+TC-03,Login and session,Login with wrong password,Login page open,1) Username: standard_user 2) Password: wrong_password 3) Click Login,Login refused; error says the credentials do not match,Pass,standard_user,Message: Epic sadface: Username and password do not match any user in this service
+TC-04,Login and session,Login with a locked account,Login page open,1) Username: locked_out_user 2) Password: secret_sauce 3) Click Login,Login refused with a message naming the account as locked; no access,Pass,locked_out_user,"Message: Epic sadface: Sorry, this user has been locked out."
+TC-05,Login and session,Log out from the menu,Logged in,1) Open the menu 2) Click Logout,Session ends and the login page is shown again,Pass,standard_user,
+TC-06,Login and session,Direct URL to the listing after logout,Logged out,1) Open /inventory.html directly,Redirected to the login page with an error; listing not shown,Pass,standard_user,Message: Epic sadface: You can only access /inventory.html when you are logged in.
+TC-07,Product listing and sorting,Listing shows the full catalogue,Logged in,1) Read the product cards,"Six products; each card shows name, description, price and its own photo",Pass,standard_user,"Prices 29.99, 9.99, 15.99, 49.99, 7.99, 15.99"
+TC-08,Product listing and sorting,Default sort order,Logged in,1) Read the order without touching the sort control,Alphabetical ascending by name; control reads Name (A to Z),Pass,standard_user,
+TC-09,Product listing and sorting,"Sort by name, descending",Logged in,1) Choose Name (Z to A),Order reverses to Z to A and the control keeps the selection,Pass,standard_user,
+TC-10,Product listing and sorting,"Sort by price, low to high",Logged in,1) Choose Price (low to high),"Prices ascend: 7.99, 9.99, 15.99, 15.99, 29.99, 49.99",Pass,standard_user,
+TC-11,Product listing and sorting,"Sort by price, high to low",Logged in,1) Choose Price (high to low),Prices descend from 49.99 to 7.99,Not run,standard_user,Not executed in this session
+TC-12,Product listing and sorting,Add a product from the listing,Logged in,1) Click Add to cart on any card,Badge shows 1; button becomes Remove; product is in the cart,Pass,standard_user,
+TC-13,Cart,Cart page shows the added product,One product added,1) Open the cart,"Product listed once with quantity 1, name and price",Pass,standard_user,
+TC-14,Cart,Remove a product from the cart page,One product added,1) Open the cart 2) Click Remove,Product leaves the cart and the badge disappears,Pass,problem_user,
+TC-15,Cart,Add two different products,Logged in,1) Add two different products,Badge shows 2 and both products are in the cart,Pass,error_user,
+TC-16,Cart,Cart survives page navigation,Products added,1) Move between listing and cart,Cart contents and badge stay the same,Pass,error_user,
+TC-17,Checkout,Checkout blocked when the form is empty,One product in the cart,1) Click Checkout 2) Click Continue with empty fields,Stays on step one with an error naming the missing field,Pass,standard_user,Message: Error: First Name is required
+TC-18,Checkout,Checkout with valid details,One product in the cart,"1) Fill First Name, Last Name, Zip 2) Click Continue","Overview opens with item total, tax and total",Pass,standard_user,"Item total 7.99, tax 0.64, total 8.63"
+TC-19,Checkout,Order total arithmetic,On the checkout overview,"1) Compare item total, tax and total",Tax is 8% of item total; total equals item total plus tax,Pass,standard_user,7.99 x 0.08 = 0.64; 7.99 + 0.64 = 8.63
+TC-20,Checkout,Complete the order,On the checkout overview,1) Click Finish,Confirmation page opens with a thank-you message,Pass,standard_user,Thank you for your order!
+TC-21,Other demo accounts,Product photos match the products,Logged in,1) Compare each card photo with the product,Each product shows its own photo,Fail,"problem_user, visual_user",BUG-01 and BUG-06
+TC-22,Other demo accounts,Sort control works for every account,Logged in,1) Choose Name (Z to A),Order reverses and the control keeps the selection,Fail,problem_user,BUG-02
+TC-23,Other demo accounts,Last Name accepts input,Product in the cart,"1) Checkout 2) Type in First Name, then Last Name",Each field keeps its own text; Continue accepts the form,Fail,problem_user,BUG-03; Continue reports Error: Last Name is required
+TC-24,Other demo accounts,Remove button works on every account,Product in the cart,1) Click Remove on the listing card,Product removed; badge decremented; button back to Add to cart,Fail,error_user,BUG-04
+TC-25,Other demo accounts,Finish completes the order on every account,On the checkout overview,1) Click Finish,Confirmation page opens,Fail,error_user,BUG-05
+TC-26,Other demo accounts,Login speed is comparable across accounts,Logged out,1) Measure time from Login click until the product list renders,Comparable time on every account,Fail,performance_glitch_user,BUG-07; 5411 ms against 475 ms baseline
